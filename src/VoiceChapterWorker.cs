@@ -115,10 +115,11 @@ internal sealed class VoiceChapterWorker(IServiceProvider serviceProvicer)
             Console.WriteLine($"Could not analyze source audio with FFProbe: {ex}");
         }
 
-        foreach (var file in audioFiles)
+        for (var fileIndex = 0; fileIndex < audioFiles.Count; fileIndex++)
         {
             stoppingToken.ThrowIfCancellationRequested();
 
+            var file = audioFiles[fileIndex];
             var fileName = Path.GetFileName(file);
             var baseName = Path.GetFileNameWithoutExtension(file);
             var dir = Path.GetDirectoryName(file)!;
@@ -133,6 +134,8 @@ internal sealed class VoiceChapterWorker(IServiceProvider serviceProvicer)
                 var label = baseName;
                 if (options.Transliterate)
                     label = Transliteration.LatinToCyrillyc(label, Language.Russian);
+                if (options.NumberFiles)
+                    label = $"{fileIndex + 1} {label}";
                 var service = serviceProvicer.GetRequiredKeyedService<ITtsService>(options.TtsProvider);
                 await service.GenerateLabelAsync(options, label, labelWavPath, stoppingToken);
 

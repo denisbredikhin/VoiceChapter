@@ -12,6 +12,7 @@ internal sealed class MyCommands(VoiceChapterWorker worker)
     /// <param name="modelKey">-m,Piper model key (when provider is piper).</param>
     /// <param name="translit">-tr,Whether to transliterate file names before TTS.</param>
     /// <param name="rate">-r,Speaking rate, from -10 to 10</param>
+    /// <param name="numberFiles">-n,Whether to prefix labels with their alphabetical number.</param>
     [Command("")]
     public async Task Root(
         string folder,
@@ -20,6 +21,7 @@ internal sealed class MyCommands(VoiceChapterWorker worker)
         string modelKey = "en_GB-alan-medium",
         bool translit = false,
         int rate = 0,
+        bool numberFiles = false,
         CancellationToken cancellationToken = default)
     {
         var options = new VoiceChapterOptions(
@@ -28,7 +30,8 @@ internal sealed class MyCommands(VoiceChapterWorker worker)
             TtsProvider: provider.ToLowerInvariant(),
             ModelKey: modelKey,
             Transliterate: translit,
-            Rate: rate
+            Rate: rate,
+            NumberFiles: numberFiles
         );
 
         await worker.RunAsync(options, cancellationToken);
