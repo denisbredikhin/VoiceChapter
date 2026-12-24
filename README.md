@@ -71,6 +71,7 @@ voice-chapter --folder <string> \
               [--provider <Speech|Piper>] \
               [--model-key <string>] \
               [--transliterate <true|false>] \
+              [--number-files] \
               [--rate <-10..10>]
 ```
 
@@ -160,6 +161,21 @@ voice-chapter --folder "C:\Audiobooks\Book1" --transliterate true
 ```
 
 > Note: Transliteration is useful if your file names are in Latin script but you want the spoken labels to use Cyrillic.
+
+### `--number-files` (optional)
+
+**Short alias:** `-n`
+
+When specified, adds each audio file's one-based position in the alphabetical processing order and a space before its spoken label. This only changes the text sent to TTS; it does not rename files.
+
+- Omitted (default) – use the existing spoken label without a number.
+- Specified – prefix labels with their number, for example `1 Chapter A`.
+
+Example:
+
+```bash
+voice-chapter --folder "C:\Audiobooks\Book1" --number-files
+```
 
 ### `--rate` (optional)
 

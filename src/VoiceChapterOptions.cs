@@ -4,5 +4,6 @@ internal sealed record VoiceChapterOptions(
 	string TtsProvider,
 	string ModelKey,
     bool Transliterate,
-	int Rate
+	int Rate,
+	bool NumberFiles
 );
