@@ -10,10 +10,7 @@
     <ToolCommandName>voice-chapter</ToolCommandName>
     <PackageId>VoiceChapter</PackageId>
 
-    <VersionPrefix>0.1.0</VersionPrefix>
-    <!-- If VersionSuffix not provided (e.g. by CI), default to date yyMMdd -->
-    <VersionSuffix Condition="'$(VersionSuffix)' == ''">$([System.DateTime]::UtcNow.ToString('yyMMddHH'))</VersionSuffix>
-    <PackageVersion>$(VersionPrefix)-b$(VersionSuffix)</PackageVersion>
+    <Version>0.1.0-local</Version>
     <Authors>Denis Bredikhin</Authors>
     <Description>Process audio files in a folder, prepending spoken labels.</Description>
     <PackageTags>audio;processing;tool</PackageTags>

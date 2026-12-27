@@ -38,6 +38,26 @@ dotnet tool update -g VoiceChapter
 
 After installation, the command `voice-chapter` will be available on your PATH.
 
+### Package versioning
+
+CI uses GitVersion 7.0.2 with `0.<first-parent commit count>.0` as its version base.
+Merge commits and squash merges each advance the minor version once. Direct commits
+to `main` and each commit in a rebase merge also advance it; rewriting `main`
+history can change existing version numbers. The NuGet publish workflow still runs
+only when a push to `main` changes files under `src/`.
+
+For a local package with a GitVersion-derived version, install `GitVersion.Tool`
+version 7.0.2 and run the following in PowerShell from a full clone:
+
+```powershell
+$count = git rev-list --first-parent --count HEAD
+$version = dotnet-gitversion --override-config "calculation.next-version=0.$count.0" --show-variable SemVer
+dotnet build src/VoiceChapter.csproj --configuration Release "-p:Version=$version"
+dotnet pack src/VoiceChapter.csproj --configuration Release --no-build "-p:Version=$version"
+```
+
+Without an explicit version, local builds use `0.1.0-local`.
+
 ---
 
 ## Basic Usage

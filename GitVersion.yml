@@ -1,0 +1,17 @@
+workflow: GitHubFlow/v1
+calculation:
+  next-version: 0.1.0
+  strategies:
+    - ConfiguredNextVersion
+  commit-message-incrementing: Disabled
+  branches:
+    main:
+      increment: None
+      mode: ContinuousDelivery
+      label: b
+    feature:
+      increment: None
+    pull-request:
+      increment: None
+    unknown:
+      increment: None
